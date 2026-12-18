@@ -1,15 +1,25 @@
+/*
+ * Top Posts for Instagram: content script.
+ * Scans a profile through the same GraphQL endpoint the Instagram grid uses,
+ * then lets you sort, filter, search, copy and export the results.
+ * Everything runs inside your browser; nothing is sent anywhere else.
+ */
 (() => {
   'use strict';
 
+  // Run once per page: a second injection would double every listener and panel.
   if (window.__IG_TOP_POSTS_LOADED__) return;
   window.__IG_TOP_POSTS_LOADED__ = true;
 
   const KOFI_URL = 'https://ko-fi.com/saudalabs';
 
+  // Instagram-side identifiers. They change now and then; when they do, the scan
+  // fails politely and this is the first place to look.
   const APP_ID = '936619743392459'; // Public Instagram web app ID
   const POSTS_DOC_ID = '29678261108461971'; // Same GraphQL query used by Instagram's profile grid
   const DELAY_MS = 1500; // Delay between pages to reduce rate-limit risk
 
+  // localStorage keys for the two remembered choices (button hidden, support card dismissed).
   const STORAGE_KEYS = {
     btnHidden: 'ig_tp_btn_hidden',
     kofiDismissed: 'ig_tp_kofi_dismissed',
@@ -25,6 +35,7 @@
     'audio', 'locations', 'tags', 'hashtags', 'ar', 'fxcal', 'a', 'c', 's',
   ]);
 
+  // Profile tabs that still count as "this is a profile page" (instagram.com/name/reels etc.).
   const PROFILE_SUBTABS = new Set(['reels', 'tagged', 'channel', 'guides', 'saved', 'reposts']);
   const USERNAME_RE = /^[a-zA-Z0-9._]{1,30}$/;
 
@@ -33,8 +44,10 @@
     ? content.fetch.bind(content)
     : fetch;
 
+  // Tiny promise-based pause, used to be gentle between pages.
   const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
+  // ---------- Translations ----------
   // Translations come from _locales; Firefox exposes `browser`, Chromium exposes `chrome`
   const i18nApi = (typeof browser !== 'undefined' && browser.i18n) ? browser.i18n
     : (typeof chrome !== 'undefined' && chrome.i18n) ? chrome.i18n
@@ -54,6 +67,7 @@
     } catch (_) { return 'en-US'; }
   })();
 
+  // localStorage can throw (private mode, blocked storage), so both helpers swallow errors and move on.
   function readPref(key) {
     try { return localStorage.getItem(key) === '1'; } catch (_) { return false; }
   }
@@ -65,6 +79,7 @@
     } catch (_) {}
   }
 
+  // Lowercase and strip accents so "cafe" finds "café" and nobody has to remember where the accents go.
   function normalizeSearch(str) {
     return (str || '')
       .toLowerCase()
@@ -72,6 +87,7 @@
       .replace(/[\u0300-\u036f]/g, '');
   }
 
+  // Returns the username when the current URL is a profile (or one of its tabs), otherwise null.
   function getProfileUsername() {
     const segs = location.pathname.split('/').filter(Boolean);
     if (segs.length === 0) return null;
@@ -83,6 +99,7 @@
     return null;
   }
 
+  // Headers the web app itself sends; Instagram tends to ignore callers that do not look like it.
   function buildHeaders() {
     const h = {
       'x-ig-app-id': APP_ID,
@@ -98,6 +115,7 @@
     return h;
   }
 
+  // Digs a token out of the inline scripts of the page. Not pretty, but that is where Instagram keeps them.
   function extractPageToken(re) {
     const scripts = document.querySelectorAll('script');
     for (const s of scripts) {
@@ -109,7 +127,9 @@
     return null;
   }
 
+  // Fetches one page (12 posts) of a profile. Returns { items, more, cursor }; throws readable errors.
   async function graphqlPosts(username, after) {
+    // The long list of relay flags mirrors what the web app sends. Trimming it is tempting, but the server can be picky.
     const vars = {
       after: after || null,
       before: null,
@@ -189,10 +209,13 @@
     };
   }
 
+  // Boils a raw Instagram node down to the few fields we care about.
+  // likes = -1 means "hidden by the owner"; views stay 0 for photos.
   function toPost(it) {
     const img = it.image_versions2
       || (it.carousel_media && it.carousel_media[0] && it.carousel_media[0].image_versions2);
     const candidates = img && Array.isArray(img.candidates) ? img.candidates : [];
+    // With more than three sizes take the fourth (a mid-sized thumbnail); otherwise the first one.
     const thumb = candidates.length
       ? (candidates[candidates.length > 3 ? 3 : 0].url || '')
       : '';
@@ -221,6 +244,7 @@
     };
   }
 
+  // Display formatting only: numbers and dates follow the browser language, exports use ISO dates.
   function formatNumber(n) {
     return n.toLocaleString(UI_LOCALE);
   }
@@ -235,6 +259,7 @@
     return d.toISOString().slice(0, 10);
   }
 
+  // Modern clipboard API first; falls back to the old hidden-textarea trick for stricter pages.
   async function copyToClipboard(text) {
     try {
       if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -259,6 +284,7 @@
     }
   }
 
+  // Saves text as a file by clicking an invisible link, the web's oldest magic trick.
   function downloadBlob(filename, contentStr, mimeType) {
     const blob = new Blob([contentStr], { type: mimeType });
     const url = URL.createObjectURL(blob);
@@ -271,6 +297,7 @@
     setTimeout(() => URL.revokeObjectURL(url), 1500);
   }
 
+  // Quotes a CSV cell only when it needs it (comma, quote or line break).
   function csvCell(value) {
     const str = String(value ?? '');
     if (/[",\r\n]/.test(str)) {
@@ -279,16 +306,19 @@
     return str;
   }
 
+  // Why this exists: a caption like =HYPERLINK(...) would run as a formula the moment the CSV is opened.
   // Spreadsheets treat a leading = + - @ (or tab / CR) as a formula, so defuse it with a quote.
   function neutralizeFormula(value) {
     const str = String(value ?? '');
     return /^[=+\-@\t\r]/.test(str) ? "'" + str : str;
   }
 
+  // Keeps usernames safe to use inside a file name.
   function safeFilenamePart(str) {
     return String(str || 'profile').replace(/[^a-zA-Z0-9._-]/g, '_');
   }
 
+  // Every selector is prefixed with ig-tp- so we never fight with Instagram's own CSS (we would lose).
   // ---------- Scoped Styles ----------
   const STYLES = `
     #ig-tp-launcher {
@@ -1038,6 +1068,7 @@
     }
   `;
 
+  // Injects the stylesheet once, however many times the panel is opened.
   function ensureStyles() {
     if (document.getElementById('ig-tp-styles')) return;
     const style = document.createElement('style');
@@ -1052,6 +1083,7 @@
     return t(TYPE_LABEL_KEYS[type] || 'ig_type_photo');
   }
 
+  // Shorthand for creating an element. textContent is used on purpose: captions are never parsed as HTML.
   function el(tag, className, text) {
     const node = document.createElement(tag);
     if (className) node.className = className;
@@ -1061,6 +1093,8 @@
 
   // ---------- Application State ----------
   const ALL_MEDIA_TYPES = ['Photo', 'Video', 'Carousel'];
+  // How many cards are drawn at once (thousands of cards make the panel wheeze), and how long to wait
+  // after the last keystroke before searching.
   const RENDER_STEP = 200;
   const SEARCH_DEBOUNCE_MS = 150;
 
@@ -1071,6 +1105,7 @@
   let stopRequested = false;
   let scanRunId = 0;
 
+  // User choices. They survive closing and reopening the panel, so you do not have to start over.
   let selectedLimit = '200'; // '50' | '100' | '200' | '500' | '1000' | 'custom' | 'all'
   let customScanCount = 300;
   let selectedSort = 'likes';
@@ -1111,6 +1146,7 @@
   let footerArea = null;
 
   // ---------- Floating Launcher (Profiles Only, Away from Chat) ----------
+  // Draws the floating button (or its edge tab when hidden). Only shown on profile pages and not while the panel is open.
   function renderLauncher() {
     if (!document.body) return;
     ensureStyles();
@@ -1167,10 +1203,12 @@
   }
 
   // ---------- Filtering & Sorting ----------
+  // Simple engagement score: likes + 3 x comments. Views are left out so photos and videos compete fairly.
   function engagementScore(p) {
     return Math.max(0, p.likes) + p.comments * 3;
   }
 
+  // Turns the chosen preset into a number; falls back to 200 if the custom field holds nonsense.
   function resolveScanLimit() {
     if (selectedLimit === 'all') return Infinity;
     if (selectedLimit === 'custom') {
@@ -1180,6 +1218,7 @@
     return parseInt(selectedLimit, 10) || 200;
   }
 
+  // English label for the active type filter. It goes into the JSON export, so it is not translated.
   function getActiveTypesLabel() {
     if (selectedTypes.size === 0) return 'All types';
     return ALL_MEDIA_TYPES
@@ -1188,6 +1227,7 @@
       .join(' + ');
   }
 
+  // Highlights the active type pills. An empty selection means "All".
   function syncTypePillsUI() {
     const isAll = selectedTypes.size === 0;
     typePillButtons.forEach((btn) => {
@@ -1198,6 +1238,7 @@
     });
   }
 
+  // Pills combine: Photos + Videos works. Selecting every type is the same as "All", so it resets.
   function toggleMediaType(type) {
     if (type === 'all') {
       selectedTypes.clear();
@@ -1216,6 +1257,7 @@
     renderPosts();
   }
 
+  // The single source of truth for what is shown AND exported: type filter, search terms (all must match), then sort.
   function getFilteredSortedPosts() {
     const terms = normalizeSearch(searchQuery).trim().split(/\s+/).filter(Boolean);
     const filtered = posts.filter((p) => {
@@ -1238,6 +1280,7 @@
     return filtered;
   }
 
+  // Applies the export size (Top 5, Top 25, custom, all) to an already sorted list.
   function getScopedPosts(list) {
     if (exportScope === 'all') return list;
     const raw = exportScope === 'custom' ? customExportCount : exportScope;
@@ -1245,6 +1288,7 @@
     return Number.isFinite(n) && n > 0 ? list.slice(0, n) : list;
   }
 
+  // Text for the help box in the export menu, explaining what each option will produce.
   function getExportHelpInfo(kind) {
     const filtered = getFilteredSortedPosts();
     const slice = getScopedPosts(filtered);
@@ -1271,6 +1315,7 @@
     };
   }
 
+  // Keeps the export menu in step with the current scope, counts and hovered option.
   function updateExportMenuUI() {
     if (!exportMenu) return;
     const filtered = getFilteredSortedPosts();
@@ -1292,6 +1337,7 @@
     if (exportHelpBody) exportHelpBody.textContent = info.body;
   }
 
+  // One readable block per post, separated by a dashed line. Used by the .txt download and the clipboard.
   function formatCaptionsBlock(list) {
     return list.map((p, idx) => {
       const likesText = p.likes < 0 ? t('ig_txt_likes_hidden') : t('ig_txt_likes', formatNumber(p.likes));
@@ -1303,6 +1349,8 @@
   }
 
   // ---------- Export Actions ----------
+  // Builds and downloads the chosen file. CSV headers and JSON keys are deliberately NOT translated,
+  // so exports keep working in whatever spreadsheet or script already reads them.
   function runExport(kind) {
     const filtered = getFilteredSortedPosts();
     const slice = getScopedPosts(filtered);
@@ -1329,6 +1377,7 @@
           neutralizeFormula(p.caption),
         ]);
       });
+      // The BOM makes Excel read the file as UTF-8 instead of mangling every accent.
       const csv = '\uFEFF' + rows.map((r) => r.map(csvCell).join(',')).join('\r\n');
       downloadBlob(`${baseName}.csv`, csv, 'text/csv;charset=utf-8');
     } else if (kind === 'json') {
@@ -1361,6 +1410,7 @@
     closeExportMenu();
   }
 
+  // Copies captions and briefly shows the result on the button that was clicked.
   async function copyCaptionsList(list, triggerBtn, defaultLabel) {
     if (!list.length) return;
     const ok = await copyToClipboard(formatCaptionsBlock(list));
@@ -1377,12 +1427,14 @@
   }
 
   // ---------- Panel Rendering ----------
+  // Writes the status line; warnings are drawn in amber.
   function setStatus(text, isWarning) {
     if (!statusTextEl) return;
     statusTextEl.textContent = text;
     statusTextEl.classList.toggle('ig-tp-status-warn', Boolean(isWarning));
   }
 
+  // Progress bar: a filling bar for a known total, a sliding stripe for "All posts" (nobody knows the total).
   function updateProgress(loaded, total) {
     if (!progressTrack || !progressFill) return;
     if (!scanning) {
@@ -1401,6 +1453,7 @@
     }
   }
 
+  // Enables, disables and relabels the toolbar according to the current state (scanning, no posts, no matches).
   function updateControlsState() {
     if (!backdrop) return;
     const hasPosts = posts.length > 0;
@@ -1444,6 +1497,7 @@
     }
   }
 
+  // Support card on first run; after it is dismissed, a quiet one-line footer takes its place.
   function renderFooter() {
     if (!footerArea) return;
     footerArea.replaceChildren();
@@ -1490,6 +1544,7 @@
     }
   }
 
+  // The welcome screen shown before the first scan: pick a size, press the big button.
   function renderStartScreen(username) {
     const box = el('div', 'ig-tp-empty');
     box.appendChild(el('h3', '', t('ig_start_title', username)));
@@ -1561,6 +1616,7 @@
     bodyArea.replaceChildren(box);
   }
 
+  // Redraws the card grid from scratch. Only the first renderLimit cards are built; the rest wait behind "Show more".
   function renderPosts() {
     if (!bodyArea) return;
     updateControlsState();
@@ -1690,6 +1746,8 @@
   }
 
   // ---------- Scanning Loop ----------
+  // Walks through the profile page by page. Results go into a local array first, so a failed rescan
+  // cannot wipe what you already had. Newer scans win: runId lets an old, slow scan quietly give up.
   async function startScan(username) {
     const runId = ++scanRunId;
     scannedUsername = username;
@@ -1712,6 +1770,7 @@
     bodyArea.replaceChildren(loadingBox);
 
     try {
+      // Instagram sometimes repeats posts across pages; the Set keeps each one only once.
       const seen = new Set();
       let cursor = null;
 
@@ -1783,6 +1842,7 @@
   }
 
   // ---------- Panel Lifecycle ----------
+  // Closes the panel and cancels any scan in flight (bumping the run id makes it stop talking).
   function closePanel() {
     clearTimeout(searchTimer);
     stopRequested = true;
@@ -1797,6 +1857,7 @@
     renderLauncher();
   }
 
+  // Escape closes the export menu first, then the panel, like a polite dialog.
   function onKeyDown(e) {
     if (e.key === 'Escape') {
       if (exportMenu && exportMenu.classList.contains('ig-tp-open')) {
@@ -1807,6 +1868,7 @@
     }
   }
 
+  // Click outside the export menu to close it.
   function onDocumentClick(e) {
     if (exportMenu && exportMenu.classList.contains('ig-tp-open')) {
       const wrap = exportBtn && exportBtn.parentElement;
@@ -1816,6 +1878,7 @@
     }
   }
 
+  // Builds the whole panel: header, toolbar, status bar, body and footer, then wires up the events.
   function openPanel(username) {
     ensureStyles();
 
@@ -2132,6 +2195,8 @@
     document.addEventListener('click', onDocumentClick);
   }
 
+  // Instagram never reloads the page when you click around, so we poll the URL twice a second and
+  // update the launcher. Not elegant, but hard to break.
   // ---------- SPA Route Tracking ----------
   let lastPath = null;
 
@@ -2142,8 +2207,11 @@
     renderLauncher();
   }
 
+  // Listeners catch fast navigation; the interval below catches anything sneakier.
   window.addEventListener('popstate', syncRoute);
   window.addEventListener('hashchange', syncRoute);
   setInterval(syncRoute, 500);
   syncRoute();
+
+  // If you read this far, congratulations: you have now seen all of it, and the code has not seen you.
 })();
