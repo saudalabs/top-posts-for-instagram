@@ -1,0 +1,371 @@
+{
+  "ig_ext_description": {
+    "message": "Ordene perfis do Instagram por curtidas, comentários ou views. Busque legendas, copie e exporte em CSV/JSON. 100% local e grátis."
+  },
+  "ig_err_rate_limit": {
+    "message": "O Instagram limitou as requisições. Espere alguns minutos e tente de novo."
+  },
+  "ig_err_http": {
+    "message": "O Instagram retornou o erro $1. Confira se você está logado e se o perfil está acessível."
+  },
+  "ig_err_api": {
+    "message": "Erro do Instagram: $1"
+  },
+  "ig_err_unexpected": {
+    "message": "Resposta inesperada do Instagram. Este perfil pode ser privado ou exigir login."
+  },
+  "ig_err_fetch_failed": {
+    "message": "Não foi possível buscar os posts."
+  },
+  "ig_brand": {
+    "message": "🔥 Top Posts"
+  },
+  "ig_launcher_show": {
+    "message": "Mostrar o botão Top Posts"
+  },
+  "ig_launcher_open_title": {
+    "message": "Analisar os posts mais populares de @$1"
+  },
+  "ig_launcher_hide_title": {
+    "message": "Esconder botão (vai para a borda direita)"
+  },
+  "ig_launcher_hide_aria": {
+    "message": "Esconder o botão Top Posts"
+  },
+  "ig_type_photo": {
+    "message": "Foto"
+  },
+  "ig_type_video": {
+    "message": "Vídeo"
+  },
+  "ig_type_carousel": {
+    "message": "Carrossel"
+  },
+  "ig_pill_all": {
+    "message": "Todos"
+  },
+  "ig_pill_photos": {
+    "message": "Fotos"
+  },
+  "ig_pill_videos": {
+    "message": "Vídeos"
+  },
+  "ig_pill_carousels": {
+    "message": "Carrosséis"
+  },
+  "ig_scope_all_one": {
+    "message": "o post correspondente"
+  },
+  "ig_scope_all_many": {
+    "message": "todos os $1 posts correspondentes"
+  },
+  "ig_scope_top_one": {
+    "message": "o Top $1 de posts correspondentes"
+  },
+  "ig_scope_top_many": {
+    "message": "o Top $1 de posts correspondentes"
+  },
+  "ig_help_csv_title": {
+    "message": "Planilha (.csv) — $1"
+  },
+  "ig_help_csv_body": {
+    "message": "Abre direto no Excel ou no Google Planilhas. Inclui $1 com a ordem, os filtros de tipo e a busca atuais. Colunas (em inglês): Rank, Post URL, Type, Date, Likes, Comments, Views, Engagement Score e Caption completa."
+  },
+  "ig_help_json_title": {
+    "message": "Dados estruturados (.json) — $1"
+  },
+  "ig_help_json_body": {
+    "message": "Ideal para backups, scripts ou importar em outras ferramentas. Inclui os dados da análise (usuário, ordem, filtros ativos, termo buscado) mais $1 com todas as métricas, o link direto do Instagram e a legenda completa."
+  },
+  "ig_help_txt_title": {
+    "message": "Legendas em texto simples (.txt) — $1"
+  },
+  "ig_help_txt_body": {
+    "message": "Baixa só o texto (sem imagens) de $1. Cada post traz posição, curtidas/comentários/views, data, link direto do Instagram e legenda completa, separados por uma linha tracejada (----)."
+  },
+  "ig_help_copy_title": {
+    "message": "Copiar para a área de transferência (sem arquivo) — $1"
+  },
+  "ig_help_copy_body": {
+    "message": "Copia $1 direto para a área de transferência, para você colar no Docs, no Notion ou em ferramentas de IA. Inclui posição, métricas, link direto do Instagram e legenda completa, separados por uma linha tracejada (----)."
+  },
+  "ig_help_default_title": {
+    "message": "Pronto para exportar $1"
+  },
+  "ig_help_default_body": {
+    "message": "Passe o mouse sobre uma opção acima para ver que tipo de arquivo é, quais colunas ou links entram e como os posts são separados."
+  },
+  "ig_export_badge_all": {
+    "message": "Todos os $1 correspondentes"
+  },
+  "ig_export_badge_top": {
+    "message": "Top $1 de $2"
+  },
+  "ig_txt_likes": {
+    "message": "Curtidas: $1"
+  },
+  "ig_txt_likes_hidden": {
+    "message": "Curtidas: ocultas"
+  },
+  "ig_txt_comments": {
+    "message": "Comentários: $1"
+  },
+  "ig_txt_views": {
+    "message": "Views: $1"
+  },
+  "ig_txt_no_caption": {
+    "message": "(sem legenda)"
+  },
+  "ig_copied_n": {
+    "message": "✓ $1 copiados"
+  },
+  "ig_copy_failed": {
+    "message": "Falha ao copiar"
+  },
+  "ig_btn_scanning": {
+    "message": "Analisando…"
+  },
+  "ig_btn_rescan": {
+    "message": "Reanalisar"
+  },
+  "ig_btn_start": {
+    "message": "Iniciar análise"
+  },
+  "ig_btn_stop": {
+    "message": "Parar"
+  },
+  "ig_copyall_title": {
+    "message": "Copia todos os $1 posts exibidos agora (posição, números, link direto do Instagram e legenda completa, separados por linhas tracejadas). Para copiar só um Top N, use Exportar."
+  },
+  "ig_copyall_title_none": {
+    "message": "Copiar as legendas dos posts exibidos"
+  },
+  "ig_count_posts": {
+    "message": "$1 posts"
+  },
+  "ig_count_showing": {
+    "message": "Mostrando $1 de $2"
+  },
+  "ig_kofi_title": {
+    "message": "☕ 100% grátis e privado — feito por um criador independente"
+  },
+  "ig_kofi_text": {
+    "message": "Economizou tempo ou quer um recurso novo ou um ajuste? Dê um oi ou apoie o desenvolvimento no Ko-fi."
+  },
+  "ig_kofi_link": {
+    "message": "☕ Apoiar ou pedir no Ko-fi ↗"
+  },
+  "ig_kofi_dismiss": {
+    "message": "Dispensar o cartão de apoio"
+  },
+  "ig_footer_privacy": {
+    "message": "100% local no seu navegador · Nenhum dado coletado"
+  },
+  "ig_footer_support": {
+    "message": "☕ Apoiar ou pedir recursos no Ko-fi ↗"
+  },
+  "ig_start_title": {
+    "message": "Analisar os posts mais populares de @$1"
+  },
+  "ig_start_desc": {
+    "message": "Escolha quantos posts recentes analisar. Depois ordene por curtidas, comentários ou views, busque nas legendas, copie textos ou exporte em CSV / JSON."
+  },
+  "ig_n_posts": {
+    "message": "$1 posts"
+  },
+  "ig_opt_custom": {
+    "message": "Personalizado…"
+  },
+  "ig_opt_all": {
+    "message": "Todos os posts"
+  },
+  "ig_start_custom_label": {
+    "message": "Posts a analisar:"
+  },
+  "ig_start_custom_ph": {
+    "message": "ex.: 350"
+  },
+  "ig_start_cta": {
+    "message": "🔥 Iniciar análise"
+  },
+  "ig_start_note": {
+    "message": "100% local e grátis. \"Todos os posts\" faz uma pausa de ~1,5 s a cada 12 posts para evitar o limite do Instagram. Você pode clicar em Parar a qualquer momento."
+  },
+  "ig_none_title": {
+    "message": "Nenhum post encontrado"
+  },
+  "ig_none_desc": {
+    "message": "Tente outra palavra ou volte o filtro de tipo de mídia para \"Todos\"."
+  },
+  "ig_clear_filters": {
+    "message": "Limpar filtros"
+  },
+  "ig_card_open_post": {
+    "message": "Abrir o post no Instagram"
+  },
+  "ig_card_alt": {
+    "message": "Post nº $1"
+  },
+  "ig_likes_hidden": {
+    "message": "Oculto"
+  },
+  "ig_eng_title": {
+    "message": "Pontuação de engajamento = Curtidas + (Comentários × 3). Não conta views, para fotos e vídeos competirem de forma justa."
+  },
+  "ig_card_no_caption": {
+    "message": "Sem legenda"
+  },
+  "ig_card_copy": {
+    "message": "📋 Copiar legenda"
+  },
+  "ig_card_copied": {
+    "message": "✓ Copiado!"
+  },
+  "ig_card_open": {
+    "message": "Abrir ↗"
+  },
+  "ig_show_more": {
+    "message": "Mostrar mais $1 ($2 de $3 exibidos)"
+  },
+  "ig_status_starting": {
+    "message": "Iniciando a análise de @$1 ($2)…"
+  },
+  "ig_loading_title": {
+    "message": "Analisando @$1…"
+  },
+  "ig_loading_desc": {
+    "message": "Buscando os posts direto do Instagram, no seu navegador."
+  },
+  "ig_status_scanning_all": {
+    "message": "Analisando todos os posts… $1 carregados (clique em Parar quando quiser)"
+  },
+  "ig_status_scanning": {
+    "message": "Analisando… $1 / $2 posts carregados"
+  },
+  "ig_status_none": {
+    "message": "Nenhum post encontrado. O perfil pode não ter posts ou ser privado."
+  },
+  "ig_status_hidden_note": {
+    "message": " · Alguns posts têm as curtidas ocultas pelo dono"
+  },
+  "ig_status_stopped_note": {
+    "message": " (interrompido antes do fim)"
+  },
+  "ig_status_done": {
+    "message": "Pronto: $1 posts analisados$2$3"
+  },
+  "ig_status_kept": {
+    "message": " — mostrando os $1 posts já carregados."
+  },
+  "ig_status_stopping": {
+    "message": "Parando… mantendo os $1 posts já carregados."
+  },
+  "ig_status_ready_n": {
+    "message": "Pronto: $1 posts carregados de @$2."
+  },
+  "ig_status_ready": {
+    "message": "Pronto para analisar. Nada é enviado a servidores externos."
+  },
+  "ig_panel_aria": {
+    "message": "Top Posts de @$1"
+  },
+  "ig_limit_title": {
+    "message": "Número máximo de posts a analisar"
+  },
+  "ig_custom_ph": {
+    "message": "Posts"
+  },
+  "ig_custom_title": {
+    "message": "Digite quantos posts quiser analisar"
+  },
+  "ig_close_title": {
+    "message": "Fechar (Esc)"
+  },
+  "ig_close_aria": {
+    "message": "Fechar o painel"
+  },
+  "ig_sort_title": {
+    "message": "Ordenar posts (Melhor engajamento = Curtidas + Comentários × 3, sem contar views, para fotos e vídeos competirem de forma justa)"
+  },
+  "ig_sort_likes": {
+    "message": "Ordem: mais curtidas"
+  },
+  "ig_sort_engagement": {
+    "message": "Ordem: melhor engajamento (Curtidas + Comentários×3)"
+  },
+  "ig_sort_comments": {
+    "message": "Ordem: mais comentários"
+  },
+  "ig_sort_views": {
+    "message": "Ordem: mais views"
+  },
+  "ig_sort_date_desc": {
+    "message": "Ordem: mais recentes primeiro"
+  },
+  "ig_sort_date_asc": {
+    "message": "Ordem: mais antigos primeiro"
+  },
+  "ig_types_aria": {
+    "message": "Filtrar por tipo de mídia (combinável)"
+  },
+  "ig_types_title": {
+    "message": "Clique em um ou mais tipos para combinar filtros (ex.: Fotos + Carrosséis)"
+  },
+  "ig_search_ph": {
+    "message": "Buscar em legendas ou #hashtags…"
+  },
+  "ig_search_clear": {
+    "message": "Limpar busca"
+  },
+  "ig_copy_captions": {
+    "message": "📋 Copiar legendas"
+  },
+  "ig_export_btn": {
+    "message": "⬇ Exportar ▾"
+  },
+  "ig_export_title": {
+    "message": "Escolha quantos posts do topo baixar ou copiar (CSV, JSON ou legendas)"
+  },
+  "ig_export_include": {
+    "message": "Incluir na exportação"
+  },
+  "ig_scope_top_btn": {
+    "message": "Top $1"
+  },
+  "ig_export_custom_label": {
+    "message": "Ou um Top personalizado:"
+  },
+  "ig_export_custom_ph": {
+    "message": "ex.: 15"
+  },
+  "ig_export_custom_title": {
+    "message": "Digite qualquer número (ex.: 3, 15, 75) para exportar essa quantidade de posts do topo"
+  },
+  "ig_export_custom_unit": {
+    "message": "posts"
+  },
+  "ig_menu_csv": {
+    "message": "📊 Baixar CSV"
+  },
+  "ig_menu_csv_hint": {
+    "message": "Excel / Planilhas"
+  },
+  "ig_menu_json": {
+    "message": "🧾 Baixar JSON"
+  },
+  "ig_menu_json_hint": {
+    "message": "Dados estruturados"
+  },
+  "ig_menu_txt": {
+    "message": "📝 Baixar legendas"
+  },
+  "ig_menu_txt_hint": {
+    "message": "arquivo .txt"
+  },
+  "ig_menu_copy": {
+    "message": "📋 Copiar legendas selecionadas"
+  },
+  "ig_menu_copy_hint": {
+    "message": "Área de transferência"
+  }
+}

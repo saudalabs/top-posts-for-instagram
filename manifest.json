@@ -2,7 +2,8 @@
   "manifest_version": 2,
   "name": "Top Posts for Instagram – Sort & Search",
   "version": "1.1.2",
-  "description": "Sort any Instagram profile by likes, comments, or views. Search captions, copy text, and export top posts to CSV or JSON. 100% local & free.",
+  "default_locale": "en",
+  "description": "__MSG_ig_ext_description__",
   "icons": {
     "48": "icons/icon-48.png",
     "96": "icons/icon-96.png",

@@ -1,0 +1,371 @@
+{
+  "ig_ext_description": {
+    "message": "Sort any Instagram profile by likes, comments or views. Search captions, copy text, export to CSV/JSON. 100% local and free."
+  },
+  "ig_err_rate_limit": {
+    "message": "Instagram rate-limited requests. Please wait a few minutes and try again."
+  },
+  "ig_err_http": {
+    "message": "Instagram returned error $1. Make sure you are signed in and the profile is accessible."
+  },
+  "ig_err_api": {
+    "message": "Instagram error: $1"
+  },
+  "ig_err_unexpected": {
+    "message": "Unexpected response from Instagram. This profile may be private or require sign-in."
+  },
+  "ig_err_fetch_failed": {
+    "message": "Could not fetch posts."
+  },
+  "ig_brand": {
+    "message": "🔥 Top Posts"
+  },
+  "ig_launcher_show": {
+    "message": "Show Top Posts button"
+  },
+  "ig_launcher_open_title": {
+    "message": "Analyze top posts for @$1"
+  },
+  "ig_launcher_hide_title": {
+    "message": "Hide button (minimizes to right edge)"
+  },
+  "ig_launcher_hide_aria": {
+    "message": "Hide Top Posts button"
+  },
+  "ig_type_photo": {
+    "message": "Photo"
+  },
+  "ig_type_video": {
+    "message": "Video"
+  },
+  "ig_type_carousel": {
+    "message": "Carousel"
+  },
+  "ig_pill_all": {
+    "message": "All"
+  },
+  "ig_pill_photos": {
+    "message": "Photos"
+  },
+  "ig_pill_videos": {
+    "message": "Videos"
+  },
+  "ig_pill_carousels": {
+    "message": "Carousels"
+  },
+  "ig_scope_all_one": {
+    "message": "all $1 matching post"
+  },
+  "ig_scope_all_many": {
+    "message": "all $1 matching posts"
+  },
+  "ig_scope_top_one": {
+    "message": "the Top $1 matching post"
+  },
+  "ig_scope_top_many": {
+    "message": "the Top $1 matching posts"
+  },
+  "ig_help_csv_title": {
+    "message": "Spreadsheet (.csv) — $1"
+  },
+  "ig_help_csv_body": {
+    "message": "Opens directly in Excel or Google Sheets. Includes $1 using your current sort, type filters & search. Columns: Rank, Direct Instagram Link, Type, Date, Likes, Comments, Views, Engagement Score, and full Caption."
+  },
+  "ig_help_json_title": {
+    "message": "Structured data (.json) — $1"
+  },
+  "ig_help_json_body": {
+    "message": "Best for backups, scripts, or importing into other tools. Includes scan details (username, sort order, active filters, search term) plus $1 with every metric, direct Instagram link, and full caption."
+  },
+  "ig_help_txt_title": {
+    "message": "Plain text captions (.txt) — $1"
+  },
+  "ig_help_txt_body": {
+    "message": "Downloads text only (no images) for $1. Each post includes rank, likes/comments/views, date, direct Instagram link, and full caption — separated by a dashed line (----)."
+  },
+  "ig_help_copy_title": {
+    "message": "Copy to clipboard (no file) — $1"
+  },
+  "ig_help_copy_body": {
+    "message": "Copies $1 straight to your clipboard so you can paste into Docs, Notion, or AI tools. Includes rank, metrics, direct Instagram link, and full caption — separated by a dashed line (----)."
+  },
+  "ig_help_default_title": {
+    "message": "Ready to export $1"
+  },
+  "ig_help_default_body": {
+    "message": "Hover over any option above to see what kind of file it is, which columns or links are included, and how posts are separated."
+  },
+  "ig_export_badge_all": {
+    "message": "All $1 matching"
+  },
+  "ig_export_badge_top": {
+    "message": "Top $1 of $2"
+  },
+  "ig_txt_likes": {
+    "message": "Likes: $1"
+  },
+  "ig_txt_likes_hidden": {
+    "message": "Likes: hidden"
+  },
+  "ig_txt_comments": {
+    "message": "Comments: $1"
+  },
+  "ig_txt_views": {
+    "message": "Views: $1"
+  },
+  "ig_txt_no_caption": {
+    "message": "(no caption)"
+  },
+  "ig_copied_n": {
+    "message": "✓ Copied $1"
+  },
+  "ig_copy_failed": {
+    "message": "Copy failed"
+  },
+  "ig_btn_scanning": {
+    "message": "Scanning…"
+  },
+  "ig_btn_rescan": {
+    "message": "Rescan"
+  },
+  "ig_btn_start": {
+    "message": "Start Scan"
+  },
+  "ig_btn_stop": {
+    "message": "Stop"
+  },
+  "ig_copyall_title": {
+    "message": "Copy all $1 currently shown posts (rank, stats, direct Instagram link & full caption, separated by dashed lines). Use Export to copy only a custom Top N."
+  },
+  "ig_copyall_title_none": {
+    "message": "Copy captions of currently shown posts"
+  },
+  "ig_count_posts": {
+    "message": "$1 posts"
+  },
+  "ig_count_showing": {
+    "message": "Showing $1 of $2"
+  },
+  "ig_kofi_title": {
+    "message": "☕ 100% free & private — built by an indie maker"
+  },
+  "ig_kofi_text": {
+    "message": "Saved you time, or want a feature / custom tweak? Say hi or support development on Ko-fi."
+  },
+  "ig_kofi_link": {
+    "message": "☕ Support or Request on Ko-fi ↗"
+  },
+  "ig_kofi_dismiss": {
+    "message": "Dismiss support card"
+  },
+  "ig_footer_privacy": {
+    "message": "100% local in your browser · Zero data collected"
+  },
+  "ig_footer_support": {
+    "message": "☕ Support or request features on Ko-fi ↗"
+  },
+  "ig_start_title": {
+    "message": "Analyze @$1's top posts"
+  },
+  "ig_start_desc": {
+    "message": "Pick how many recent posts to scan, then sort by likes, comments, or views, search captions, copy text, or export to CSV / JSON."
+  },
+  "ig_n_posts": {
+    "message": "$1 posts"
+  },
+  "ig_opt_custom": {
+    "message": "Custom…"
+  },
+  "ig_opt_all": {
+    "message": "All posts"
+  },
+  "ig_start_custom_label": {
+    "message": "Posts to scan:"
+  },
+  "ig_start_custom_ph": {
+    "message": "e.g. 350"
+  },
+  "ig_start_cta": {
+    "message": "🔥 Start Scan"
+  },
+  "ig_start_note": {
+    "message": "100% local & free. \"All posts\" pauses ~1.5s per 12 posts to avoid Instagram rate limits — you can click Stop anytime."
+  },
+  "ig_none_title": {
+    "message": "No matching posts"
+  },
+  "ig_none_desc": {
+    "message": "Try a different keyword or switch the media type filter back to \"All\"."
+  },
+  "ig_clear_filters": {
+    "message": "Clear filters"
+  },
+  "ig_card_open_post": {
+    "message": "Open post on Instagram"
+  },
+  "ig_card_alt": {
+    "message": "Post #$1"
+  },
+  "ig_likes_hidden": {
+    "message": "Hidden"
+  },
+  "ig_eng_title": {
+    "message": "Engagement score = Likes + (Comments × 3). Excludes views so photos & videos rank fairly."
+  },
+  "ig_card_no_caption": {
+    "message": "No caption"
+  },
+  "ig_card_copy": {
+    "message": "📋 Copy caption"
+  },
+  "ig_card_copied": {
+    "message": "✓ Copied!"
+  },
+  "ig_card_open": {
+    "message": "Open ↗"
+  },
+  "ig_show_more": {
+    "message": "Show $1 more ($2 of $3 shown)"
+  },
+  "ig_status_starting": {
+    "message": "Starting scan for @$1 ($2)…"
+  },
+  "ig_loading_title": {
+    "message": "Scanning @$1…"
+  },
+  "ig_loading_desc": {
+    "message": "Fetching posts directly from Instagram in your browser."
+  },
+  "ig_status_scanning_all": {
+    "message": "Scanning all posts… $1 loaded (click Stop anytime)"
+  },
+  "ig_status_scanning": {
+    "message": "Scanning… $1 / $2 posts loaded"
+  },
+  "ig_status_none": {
+    "message": "No posts found. The profile may have no posts or be private."
+  },
+  "ig_status_hidden_note": {
+    "message": " · Some posts have likes hidden by the owner"
+  },
+  "ig_status_stopped_note": {
+    "message": " (stopped early)"
+  },
+  "ig_status_done": {
+    "message": "Done: $1 posts analyzed$2$3"
+  },
+  "ig_status_kept": {
+    "message": " — showing $1 loaded posts."
+  },
+  "ig_status_stopping": {
+    "message": "Stopping… keeping $1 loaded posts."
+  },
+  "ig_status_ready_n": {
+    "message": "Ready: $1 posts loaded for @$2."
+  },
+  "ig_status_ready": {
+    "message": "Ready to scan. Nothing is sent to external servers."
+  },
+  "ig_panel_aria": {
+    "message": "Top Posts for @$1"
+  },
+  "ig_limit_title": {
+    "message": "Maximum number of posts to scan"
+  },
+  "ig_custom_ph": {
+    "message": "Posts"
+  },
+  "ig_custom_title": {
+    "message": "Enter any custom number of posts to scan"
+  },
+  "ig_close_title": {
+    "message": "Close (Esc)"
+  },
+  "ig_close_aria": {
+    "message": "Close panel"
+  },
+  "ig_sort_title": {
+    "message": "Sort posts (Best Engagement = Likes + Comments × 3, excluding views so photos & videos rank fairly)"
+  },
+  "ig_sort_likes": {
+    "message": "Sort: Most Likes"
+  },
+  "ig_sort_engagement": {
+    "message": "Sort: Best Engagement (Likes + Comments×3)"
+  },
+  "ig_sort_comments": {
+    "message": "Sort: Most Comments"
+  },
+  "ig_sort_views": {
+    "message": "Sort: Most Views"
+  },
+  "ig_sort_date_desc": {
+    "message": "Sort: Newest First"
+  },
+  "ig_sort_date_asc": {
+    "message": "Sort: Oldest First"
+  },
+  "ig_types_aria": {
+    "message": "Filter by media type (combinable)"
+  },
+  "ig_types_title": {
+    "message": "Click one or more types to combine filters (e.g. Photos + Carousels)"
+  },
+  "ig_search_ph": {
+    "message": "Search captions or #hashtags…"
+  },
+  "ig_search_clear": {
+    "message": "Clear search"
+  },
+  "ig_copy_captions": {
+    "message": "📋 Copy Captions"
+  },
+  "ig_export_btn": {
+    "message": "⬇ Export ▾"
+  },
+  "ig_export_title": {
+    "message": "Choose how many top posts to download or copy (CSV, JSON, or captions)"
+  },
+  "ig_export_include": {
+    "message": "Include in export"
+  },
+  "ig_scope_top_btn": {
+    "message": "Top $1"
+  },
+  "ig_export_custom_label": {
+    "message": "Or custom Top:"
+  },
+  "ig_export_custom_ph": {
+    "message": "e.g. 15"
+  },
+  "ig_export_custom_title": {
+    "message": "Type any number (e.g. 3, 15, 75) to export that many top posts"
+  },
+  "ig_export_custom_unit": {
+    "message": "posts"
+  },
+  "ig_menu_csv": {
+    "message": "📊 Download CSV"
+  },
+  "ig_menu_csv_hint": {
+    "message": "Excel / Sheets"
+  },
+  "ig_menu_json": {
+    "message": "🧾 Download JSON"
+  },
+  "ig_menu_json_hint": {
+    "message": "Structured data"
+  },
+  "ig_menu_txt": {
+    "message": "📝 Download Captions"
+  },
+  "ig_menu_txt_hint": {
+    "message": ".txt file"
+  },
+  "ig_menu_copy": {
+    "message": "📋 Copy Selected Captions"
+  },
+  "ig_menu_copy_hint": {
+    "message": "Clipboard"
+  }
+}
