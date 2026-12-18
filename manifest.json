@@ -1,0 +1,16 @@
+{
+  "manifest_version": 2,
+  "name": "Instagram Top Posts",
+  "version": "1.0",
+  "description": "Mostra os posts com mais likes de um perfil do Instagram.",
+  "content_scripts": [
+    {
+      "matches": ["https://www.instagram.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "browser_specific_settings": {
+    "gecko": { "id": "instagram-top-posts@local" }
+  }
+}
