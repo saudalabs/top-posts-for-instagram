@@ -4,8 +4,7 @@
   if (window.__IG_TOP_POSTS_LOADED__) return;
   window.__IG_TOP_POSTS_LOADED__ = true;
 
-  // Replace with your Ko-fi page URL before submitting to Firefox AMO
-  const KOFI_URL = 'https://ko-fi.com/YOUR_KOFI_HANDLE';
+  const KOFI_URL = 'https://ko-fi.com/saudalabs';
 
   const APP_ID = '936619743392459'; // Public Instagram web app ID
   const POSTS_DOC_ID = '29678261108461971'; // Same GraphQL query used by Instagram's profile grid
