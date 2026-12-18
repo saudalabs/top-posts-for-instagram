@@ -484,10 +484,63 @@
       background: #ffffff;
       flex-wrap: wrap;
     }
+    .ig-tp-custom-limit {
+      width: 82px;
+      display: none;
+    }
+    .ig-tp-custom-limit.ig-tp-show {
+      display: inline-block;
+    }
+    .ig-tp-type-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #f5f6f9;
+      border: 1px solid #dfe3ec;
+      border-radius: 8px;
+      padding: 3px;
+    }
+    .ig-tp-type-pill {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: #464d5c;
+      border-radius: 6px;
+      padding: 4px 8px;
+      font: 600 12px/1.15 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+    }
+    .ig-tp-type-pill:hover {
+      background: #e9ecf2;
+      color: #16181d;
+    }
+    .ig-tp-type-pill.ig-tp-active {
+      background: #fce7ef;
+      border-color: #e1306c;
+      color: #b81d54;
+    }
+    .ig-tp-start-custom {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin: -6px 0 14px;
+      font-size: 13px;
+      color: #3a3f4b;
+    }
+    .ig-tp-start-custom.ig-tp-show {
+      display: flex;
+    }
+    .ig-tp-start-custom .ig-tp-input {
+      width: 100px;
+      text-align: center;
+    }
     .ig-tp-search-wrap {
       position: relative;
-      flex: 1 1 220px;
-      min-width: 180px;
+      flex: 1 1 200px;
+      min-width: 170px;
       display: flex;
       align-items: center;
     }
@@ -523,12 +576,12 @@
       position: absolute;
       right: 0;
       top: calc(100% + 6px);
-      width: 268px;
+      width: 320px;
       background: #ffffff;
       border: 1px solid #d9dde6;
       border-radius: 10px;
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
-      padding: 10px;
+      padding: 11px;
       z-index: 20;
       display: none;
       flex-direction: column;
@@ -537,6 +590,12 @@
     .ig-tp-export-menu.ig-tp-open {
       display: flex;
     }
+    .ig-tp-menu-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
     .ig-tp-menu-label {
       font-size: 11px;
       font-weight: 700;
@@ -544,9 +603,14 @@
       letter-spacing: 0.04em;
       color: #6b7280;
     }
+    .ig-tp-menu-count {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #b81d54;
+    }
     .ig-tp-scope-row {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(5, 1fr);
       gap: 4px;
     }
     .ig-tp-scope-btn {
@@ -555,8 +619,8 @@
       background: #f8f9fb;
       color: #363c48;
       border-radius: 6px;
-      padding: 5px 4px;
-      font: 600 11.5px/1.1 sans-serif;
+      padding: 5px 3px;
+      font: 600 11px/1.1 sans-serif;
       cursor: pointer;
       text-align: center;
     }
@@ -565,11 +629,33 @@
       border-color: #e1306c;
       color: #ffffff;
     }
+    .ig-tp-scope-custom {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: #464d5c;
+    }
+    .ig-tp-scope-custom input {
+      width: 72px;
+      padding: 4px 7px;
+      font-size: 12px;
+      border: 1px solid #d5d9e2;
+      border-radius: 6px;
+      color: #16181d;
+      background: #ffffff;
+      outline: none;
+    }
+    .ig-tp-scope-custom input.ig-tp-active {
+      border-color: #e1306c;
+      background: #fff7fa;
+      box-shadow: 0 0 0 2px rgba(225, 48, 108, 0.14);
+    }
     .ig-tp-menu-actions {
       display: flex;
       flex-direction: column;
       gap: 5px;
-      padding-top: 4px;
+      padding-top: 6px;
       border-top: 1px solid #eceef3;
     }
     .ig-tp-menu-item {
@@ -586,14 +672,33 @@
       align-items: center;
       justify-content: space-between;
     }
-    .ig-tp-menu-item:hover {
+    .ig-tp-menu-item:hover, .ig-tp-menu-item:focus-visible {
       background: #eef0f6;
       border-color: #d6dae4;
+      outline: none;
     }
     .ig-tp-menu-hint {
       font-size: 11px;
       font-weight: 500;
       color: #6c7382;
+    }
+    .ig-tp-menu-help {
+      background: #f8f9fc;
+      border: 1px solid #e4e7f0;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 11.5px;
+      line-height: 1.42;
+      color: #4a5160;
+      min-height: 76px;
+    }
+    .ig-tp-menu-help-title {
+      font-weight: 700;
+      color: #1f2430;
+      margin-bottom: 3px;
+    }
+    .ig-tp-eng-badge {
+      color: #b81d54;
     }
 
     .ig-tp-status-bar {
@@ -925,6 +1030,8 @@
   }
 
   // ---------- Application State ----------
+  const ALL_MEDIA_TYPES = ['Photo', 'Video', 'Carousel'];
+
   let currentProfile = null;
   let scannedUsername = null;
   let posts = [];
@@ -932,11 +1039,14 @@
   let stopRequested = false;
   let scanRunId = 0;
 
-  let selectedLimit = '200';
+  let selectedLimit = '200'; // '50' | '100' | '200' | '500' | '1000' | 'custom' | 'all'
+  let customScanCount = 300;
   let selectedSort = 'likes';
-  let selectedType = 'all';
+  let selectedTypes = new Set(); // Empty set = all media types combined
   let searchQuery = '';
-  let exportScope = '25'; // '10' | '25' | '50' | 'all'
+  let exportScope = '25'; // '5' | '10' | '25' | '50' | 'all' | 'custom'
+  let customExportCount = 15;
+  let hoveredExportKind = null;
   let btnHidden = readPref(STORAGE_KEYS.btnHidden);
   let kofiDismissed = readPref(STORAGE_KEYS.kofiDismissed);
 
@@ -944,15 +1054,20 @@
   let launcher = null;
   let backdrop = null;
   let limitSelect = null;
+  let customLimitInput = null;
   let startBtn = null;
   let stopBtn = null;
   let sortSelect = null;
-  let typeSelect = null;
+  let typePillButtons = [];
   let searchInput = null;
   let searchClearBtn = null;
   let copyAllBtn = null;
   let exportBtn = null;
   let exportMenu = null;
+  let exportCountBadge = null;
+  let exportCustomInput = null;
+  let exportHelpTitle = null;
+  let exportHelpBody = null;
   let scopeButtons = [];
   let statusTextEl = null;
   let countTextEl = null;
@@ -1018,15 +1133,66 @@
   }
 
   // ---------- Filtering & Sorting ----------
+  function engagementScore(p) {
+    return Math.max(0, p.likes) + p.comments * 3;
+  }
+
+  function resolveScanLimit() {
+    if (selectedLimit === 'all') return Infinity;
+    if (selectedLimit === 'custom') {
+      const n = parseInt(customScanCount, 10);
+      return Number.isFinite(n) && n > 0 ? n : 200;
+    }
+    return parseInt(selectedLimit, 10) || 200;
+  }
+
+  function getActiveTypesLabel() {
+    if (selectedTypes.size === 0) return 'All types';
+    return ALL_MEDIA_TYPES
+      .filter((t) => selectedTypes.has(t))
+      .map((t) => `${t}s`)
+      .join(' + ');
+  }
+
+  function syncTypePillsUI() {
+    const isAll = selectedTypes.size === 0;
+    typePillButtons.forEach((btn) => {
+      const t = btn.dataset.type;
+      const active = t === 'all' ? isAll : selectedTypes.has(t);
+      btn.classList.toggle('ig-tp-active', active);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+  }
+
+  function toggleMediaType(type) {
+    if (type === 'all') {
+      selectedTypes.clear();
+    } else {
+      if (selectedTypes.has(type)) {
+        selectedTypes.delete(type);
+      } else {
+        selectedTypes.add(type);
+        if (selectedTypes.size === ALL_MEDIA_TYPES.length) {
+          selectedTypes.clear();
+        }
+      }
+    }
+    syncTypePillsUI();
+    renderPosts();
+  }
+
   function getFilteredSortedPosts() {
     const terms = normalizeSearch(searchQuery).trim().split(/\s+/).filter(Boolean);
     const filtered = posts.filter((p) => {
-      if (selectedType !== 'all' && p.type !== selectedType) return false;
+      if (selectedTypes.size > 0 && !selectedTypes.has(p.type)) return false;
       if (terms.length > 0 && !terms.every((t) => p.searchText.includes(t))) return false;
       return true;
     });
 
     filtered.sort((a, b) => {
+      if (selectedSort === 'engagement') {
+        return (engagementScore(b) - engagementScore(a)) || (b.likes - a.likes) || (b.comments - a.comments);
+      }
       if (selectedSort === 'likes') return (b.likes - a.likes) || (b.comments - a.comments);
       if (selectedSort === 'comments') return (b.comments - a.comments) || (b.likes - a.likes);
       if (selectedSort === 'views') return (b.views - a.views) || (b.likes - a.likes);
@@ -1039,8 +1205,69 @@
 
   function getScopedPosts(list) {
     if (exportScope === 'all') return list;
-    const n = parseInt(exportScope, 10);
+    const raw = exportScope === 'custom' ? customExportCount : exportScope;
+    const n = parseInt(raw, 10);
     return Number.isFinite(n) && n > 0 ? list.slice(0, n) : list;
+  }
+
+  function getExportHelpInfo(kind) {
+    const filtered = getFilteredSortedPosts();
+    const slice = getScopedPosts(filtered);
+    const count = slice.length;
+    const postWord = count === 1 ? 'post' : 'posts';
+    const scopePhrase = exportScope === 'all'
+      ? `all ${formatNumber(count)} matching ${postWord}`
+      : `the Top ${formatNumber(count)} matching ${postWord}`;
+
+    if (kind === 'csv') {
+      return {
+        title: `Spreadsheet (.csv) — ${scopePhrase}`,
+        body: `Opens directly in Excel or Google Sheets. Includes ${scopePhrase} using your current sort, type filters & search. Columns: Rank, Direct Instagram Link, Type, Date, Likes, Comments, Views, Engagement Score, and full Caption.`,
+      };
+    }
+    if (kind === 'json') {
+      return {
+        title: `Structured data (.json) — ${scopePhrase}`,
+        body: `Best for backups, scripts, or importing into other tools. Includes scan details (username, sort order, active filters, search term) plus ${scopePhrase} with every metric, direct Instagram link, and full caption.`,
+      };
+    }
+    if (kind === 'txt') {
+      return {
+        title: `Plain text captions (.txt) — ${scopePhrase}`,
+        body: `Downloads text only (no images) for ${scopePhrase}. Each post includes rank, likes/comments/views, date, direct Instagram link, and full caption — separated by a dashed line (----).`,
+      };
+    }
+    if (kind === 'copy') {
+      return {
+        title: `Copy to clipboard (no file) — ${scopePhrase}`,
+        body: `Copies ${scopePhrase} straight to your clipboard so you can paste into Docs, Notion, or AI tools. Includes rank, metrics, direct Instagram link, and full caption — separated by a dashed line (----).`,
+      };
+    }
+    return {
+      title: `Ready to export ${scopePhrase}`,
+      body: 'Hover over any option above to see what kind of file it is, which columns or links are included, and how posts are separated.',
+    };
+  }
+
+  function updateExportMenuUI() {
+    if (!exportMenu) return;
+    const filtered = getFilteredSortedPosts();
+    const slice = getScopedPosts(filtered);
+
+    if (exportCountBadge) {
+      exportCountBadge.textContent = exportScope === 'all'
+        ? `All ${formatNumber(slice.length)} matching`
+        : `Top ${formatNumber(slice.length)} of ${formatNumber(filtered.length)}`;
+    }
+    scopeButtons.forEach((b) => {
+      b.classList.toggle('ig-tp-active', b.dataset.scope === exportScope);
+    });
+    if (exportCustomInput) {
+      exportCustomInput.classList.toggle('ig-tp-active', exportScope === 'custom');
+    }
+    const info = getExportHelpInfo(hoveredExportKind);
+    if (exportHelpTitle) exportHelpTitle.textContent = info.title;
+    if (exportHelpBody) exportHelpBody.textContent = info.body;
   }
 
   function formatCaptionsBlock(list) {
@@ -1065,7 +1292,7 @@
 
     if (kind === 'csv') {
       const rows = [
-        ['Rank', 'Post URL', 'Type', 'Date', 'Likes', 'Comments', 'Views', 'Caption'],
+        ['Rank', 'Post URL', 'Type', 'Date', 'Likes', 'Comments', 'Views', 'Engagement Score', 'Caption'],
       ];
       slice.forEach((p, idx) => {
         rows.push([
@@ -1076,6 +1303,7 @@
           p.likes < 0 ? 'hidden' : p.likes,
           p.comments,
           p.views,
+          engagementScore(p),
           p.caption,
         ]);
       });
@@ -1086,7 +1314,7 @@
         username: scannedUsername || currentProfile,
         exportedAt: new Date().toISOString(),
         sort: selectedSort,
-        mediaTypeFilter: selectedType,
+        mediaTypeFilter: getActiveTypesLabel(),
         searchQuery: searchQuery.trim(),
         count: slice.length,
         posts: slice.map((p, idx) => ({
@@ -1098,6 +1326,7 @@
           likes: p.likes < 0 ? null : p.likes,
           comments: p.comments,
           views: p.views,
+          engagementScore: engagementScore(p),
           caption: p.caption,
         })),
       };
@@ -1156,6 +1385,10 @@
     const filteredCount = hasPosts ? getFilteredSortedPosts().length : 0;
 
     if (limitSelect) limitSelect.disabled = scanning;
+    if (customLimitInput) {
+      customLimitInput.disabled = scanning;
+      customLimitInput.classList.toggle('ig-tp-show', selectedLimit === 'custom');
+    }
     if (startBtn) {
       startBtn.disabled = scanning;
       startBtn.textContent = scanning ? 'Scanning…' : (hasPosts ? 'Rescan' : 'Start Scan');
@@ -1165,9 +1398,15 @@
     }
     if (copyAllBtn) {
       copyAllBtn.disabled = filteredCount === 0;
+      copyAllBtn.title = filteredCount > 0
+        ? `Copy all ${formatNumber(filteredCount)} currently shown posts (rank, stats, direct Instagram link & full caption, separated by dashed lines). Use Export to copy only a custom Top N.`
+        : 'Copy captions of currently shown posts';
     }
     if (exportBtn) {
       exportBtn.disabled = filteredCount === 0;
+    }
+    if (exportMenu && exportMenu.classList.contains('ig-tp-open')) {
+      updateExportMenuUI();
     }
     if (searchClearBtn) {
       searchClearBtn.classList.toggle('ig-tp-show', Boolean(searchQuery));
@@ -1241,8 +1480,29 @@
       ['50', '50 posts'],
       ['200', '200 posts'],
       ['500', '500 posts'],
+      ['custom', 'Custom…'],
       ['all', 'All posts'],
     ];
+    const startCustomRow = el('div', 'ig-tp-start-custom' + (selectedLimit === 'custom' ? ' ig-tp-show' : ''));
+    startCustomRow.appendChild(el('span', '', 'Posts to scan:'));
+    const startCustomInput = el('input', 'ig-tp-input');
+    startCustomInput.type = 'number';
+    startCustomInput.min = '1';
+    startCustomInput.max = '50000';
+    startCustomInput.value = String(customScanCount);
+    startCustomInput.placeholder = 'e.g. 350';
+    startCustomInput.oninput = () => {
+      const n = parseInt(startCustomInput.value, 10);
+      if (Number.isFinite(n) && n > 0) {
+        customScanCount = n;
+        if (customLimitInput) customLimitInput.value = String(n);
+      }
+    };
+    startCustomInput.onkeydown = (e) => {
+      if (e.key === 'Enter') startScan(username);
+    };
+    startCustomRow.appendChild(startCustomInput);
+
     const chips = [];
     presetDefs.forEach(([val, label]) => {
       const chip = el('button', 'ig-tp-preset-chip' + (selectedLimit === val ? ' ig-tp-active' : ''), label);
@@ -1250,13 +1510,16 @@
       chip.onclick = () => {
         selectedLimit = val;
         if (limitSelect) limitSelect.value = val;
+        if (customLimitInput) customLimitInput.classList.toggle('ig-tp-show', val === 'custom');
+        startCustomRow.classList.toggle('ig-tp-show', val === 'custom');
         chips.forEach((c) => c.classList.toggle('ig-tp-active', c.dataset.val === val));
+        if (val === 'custom') startCustomInput.focus();
       };
       chip.dataset.val = val;
       chips.push(chip);
       presetsWrap.appendChild(chip);
     });
-    box.appendChild(presetsWrap);
+    box.append(presetsWrap, startCustomRow);
 
     const cta = el('button', 'ig-tp-btn ig-tp-btn-primary', '🔥 Start Scan');
     cta.type = 'button';
@@ -1292,15 +1555,15 @@
       const empty = el('div', 'ig-tp-empty');
       empty.appendChild(el('h3', '', 'No matching posts'));
       empty.appendChild(
-        el('p', '', 'Try a different keyword or switch the media type filter back to "All types".')
+        el('p', '', 'Try a different keyword or switch the media type filter back to "All".')
       );
       const resetBtn = el('button', 'ig-tp-btn', 'Clear filters');
       resetBtn.type = 'button';
       resetBtn.onclick = () => {
         searchQuery = '';
-        selectedType = 'all';
+        selectedTypes.clear();
         if (searchInput) searchInput.value = '';
-        if (typeSelect) typeSelect.value = 'all';
+        syncTypePillsUI();
         renderPosts();
       };
       empty.appendChild(resetBtn);
@@ -1346,6 +1609,11 @@
       metrics.appendChild(el('span', '', `💬 ${formatNumber(p.comments)}`));
       if (p.views > 0) {
         metrics.appendChild(el('span', '', `▶️ ${formatNumber(p.views)}`));
+      }
+      if (selectedSort === 'engagement') {
+        const engEl = el('span', 'ig-tp-eng-badge', `⚡ ${formatNumber(engagementScore(p))}`);
+        engEl.title = 'Engagement score = Likes + (Comments × 3). Excludes views so photos & videos rank fairly.';
+        metrics.appendChild(engEl);
       }
 
       const dateEl = el('div', 'ig-tp-date', formatDate(p.date));
@@ -1394,7 +1662,7 @@
     scanning = true;
     stopRequested = false;
 
-    const total = selectedLimit === 'all' ? Infinity : parseInt(selectedLimit, 10) || 200;
+    const total = resolveScanLimit();
     const totalLabel = total === Infinity ? 'All posts' : formatNumber(total);
 
     setStatus(`Starting scan for @${username} (${totalLabel})…`, false);
@@ -1518,7 +1786,7 @@
       posts = [];
       scannedUsername = null;
       searchQuery = '';
-      selectedType = 'all';
+      selectedTypes.clear();
     }
 
     if (backdrop) closePanel();
@@ -1552,6 +1820,7 @@
       ['200', '200 posts'],
       ['500', '500 posts'],
       ['1000', '1,000 posts'],
+      ['custom', 'Custom…'],
       ['all', 'All posts'],
     ].forEach(([val, label]) => {
       const opt = el('option', '', label);
@@ -1559,8 +1828,26 @@
       limitSelect.appendChild(opt);
     });
     limitSelect.value = selectedLimit;
+
+    customLimitInput = el('input', 'ig-tp-input ig-tp-custom-limit' + (selectedLimit === 'custom' ? ' ig-tp-show' : ''));
+    customLimitInput.type = 'number';
+    customLimitInput.min = '1';
+    customLimitInput.max = '50000';
+    customLimitInput.value = String(customScanCount);
+    customLimitInput.placeholder = 'Posts';
+    customLimitInput.title = 'Enter any custom number of posts to scan';
+    customLimitInput.oninput = () => {
+      const n = parseInt(customLimitInput.value, 10);
+      if (Number.isFinite(n) && n > 0) customScanCount = n;
+    };
+    customLimitInput.onkeydown = (e) => {
+      if (e.key === 'Enter' && !scanning) startScan(username);
+    };
+
     limitSelect.onchange = () => {
       selectedLimit = limitSelect.value;
+      customLimitInput.classList.toggle('ig-tp-show', selectedLimit === 'custom');
+      if (selectedLimit === 'custom') customLimitInput.focus();
       if (posts.length === 0 && !scanning) renderStartScreen(username);
     };
 
@@ -1582,16 +1869,17 @@
     closeBtn.setAttribute('aria-label', 'Close panel');
     closeBtn.onclick = closePanel;
 
-    scanControls.append(limitSelect, startBtn, stopBtn, closeBtn);
+    scanControls.append(limitSelect, customLimitInput, startBtn, stopBtn, closeBtn);
     header.append(titleGroup, scanControls);
 
-    // --- Toolbar (Sort, Type, Search, Copy Captions, Export) ---
+    // --- Toolbar (Sort, Combinable Types, Search, Copy Captions, Export) ---
     const toolbar = el('div', 'ig-tp-toolbar');
 
     sortSelect = el('select', 'ig-tp-select');
-    sortSelect.title = 'Sort posts by';
+    sortSelect.title = 'Sort posts (Best Engagement = Likes + Comments × 3, excluding views so photos & videos rank fairly)';
     [
       ['likes', 'Sort: Most Likes'],
+      ['engagement', 'Sort: Best Engagement (Likes + Comments×3)'],
       ['comments', 'Sort: Most Comments'],
       ['views', 'Sort: Most Views'],
       ['date_desc', 'Sort: Newest First'],
@@ -1607,23 +1895,25 @@
       renderPosts();
     };
 
-    typeSelect = el('select', 'ig-tp-select');
-    typeSelect.title = 'Filter by media type';
+    const typeGroup = el('div', 'ig-tp-type-group');
+    typeGroup.setAttribute('role', 'group');
+    typeGroup.setAttribute('aria-label', 'Filter by media type (combinable)');
+    typeGroup.title = 'Click one or more types to combine filters (e.g. Photos + Carousels)';
+    typePillButtons = [];
     [
-      ['all', 'All types'],
+      ['all', 'All'],
       ['Photo', 'Photos'],
       ['Video', 'Videos'],
       ['Carousel', 'Carousels'],
     ].forEach(([val, label]) => {
-      const opt = el('option', '', label);
-      opt.value = val;
-      typeSelect.appendChild(opt);
+      const pillBtn = el('button', 'ig-tp-type-pill', label);
+      pillBtn.type = 'button';
+      pillBtn.dataset.type = val;
+      pillBtn.onclick = () => toggleMediaType(val);
+      typePillButtons.push(pillBtn);
+      typeGroup.appendChild(pillBtn);
     });
-    typeSelect.value = selectedType;
-    typeSelect.onchange = () => {
-      selectedType = typeSelect.value;
-      renderPosts();
-    };
+    syncTypePillsUI();
 
     const searchWrap = el('div', 'ig-tp-search-wrap');
     searchInput = el('input', 'ig-tp-input');
@@ -1653,49 +1943,91 @@
       copyCaptionsList(list, copyAllBtn, '📋 Copy Captions');
     };
 
-    // Export Popover
+    // Export Popover with Custom Top # + Live Hover Explanations
     const exportWrap = el('div', 'ig-tp-export-wrap');
     exportBtn = el('button', 'ig-tp-btn', '⬇ Export ▾');
     exportBtn.type = 'button';
-    exportBtn.title = 'Export or download top posts';
+    exportBtn.title = 'Choose how many top posts to download or copy (CSV, JSON, or captions)';
 
     exportMenu = el('div', 'ig-tp-export-menu');
-    exportMenu.appendChild(el('div', 'ig-tp-menu-label', 'Include in export'));
+
+    const menuHead = el('div', 'ig-tp-menu-head');
+    menuHead.appendChild(el('div', 'ig-tp-menu-label', 'Include in export'));
+    exportCountBadge = el('span', 'ig-tp-menu-count', '');
+    menuHead.appendChild(exportCountBadge);
+    exportMenu.appendChild(menuHead);
 
     const scopeRow = el('div', 'ig-tp-scope-row');
     scopeButtons = [];
     [
+      ['5', 'Top 5'],
       ['10', 'Top 10'],
       ['25', 'Top 25'],
       ['50', 'Top 50'],
       ['all', 'All'],
     ].forEach(([val, label]) => {
-      const sb = el('button', 'ig-tp-scope-btn' + (exportScope === val ? ' ig-tp-active' : ''), label);
+      const sb = el('button', 'ig-tp-scope-btn', label);
       sb.type = 'button';
       sb.dataset.scope = val;
       sb.onclick = () => {
         exportScope = val;
-        scopeButtons.forEach((b) => b.classList.toggle('ig-tp-active', b.dataset.scope === val));
+        updateExportMenuUI();
       };
       scopeButtons.push(sb);
       scopeRow.appendChild(sb);
     });
     exportMenu.appendChild(scopeRow);
 
+    const customScopeRow = el('div', 'ig-tp-scope-custom');
+    customScopeRow.appendChild(el('span', '', 'Or custom Top:'));
+    exportCustomInput = el('input');
+    exportCustomInput.type = 'number';
+    exportCustomInput.min = '1';
+    exportCustomInput.max = '50000';
+    exportCustomInput.value = String(customExportCount);
+    exportCustomInput.placeholder = 'e.g. 15';
+    exportCustomInput.title = 'Type any number (e.g. 3, 15, 75) to export that many top posts';
+    exportCustomInput.onfocus = () => {
+      exportScope = 'custom';
+      updateExportMenuUI();
+    };
+    exportCustomInput.oninput = () => {
+      const n = parseInt(exportCustomInput.value, 10);
+      if (Number.isFinite(n) && n > 0) {
+        customExportCount = n;
+        exportScope = 'custom';
+        updateExportMenuUI();
+      }
+    };
+    customScopeRow.append(exportCustomInput, el('span', '', 'posts'));
+    exportMenu.appendChild(customScopeRow);
+
     const menuActions = el('div', 'ig-tp-menu-actions');
-    const makeMenuItem = (label, hint, handler) => {
+    const makeMenuItem = (kind, label, hint, handler) => {
       const btn = el('button', 'ig-tp-menu-item');
       btn.type = 'button';
       btn.append(el('span', '', label), el('span', 'ig-tp-menu-hint', hint));
+      const showHelp = () => {
+        hoveredExportKind = kind;
+        btn.title = getExportHelpInfo(kind).body;
+        updateExportMenuUI();
+      };
+      btn.onmouseenter = showHelp;
+      btn.onfocus = showHelp;
       btn.onclick = handler;
       return btn;
     };
 
+    menuActions.onmouseleave = () => {
+      hoveredExportKind = null;
+      updateExportMenuUI();
+    };
+
     menuActions.append(
-      makeMenuItem('📊 Download CSV', 'Excel / Sheets', () => runExport('csv')),
-      makeMenuItem('🧾 Download JSON', 'Structured data', () => runExport('json')),
-      makeMenuItem('📝 Download Captions', '.txt file', () => runExport('txt')),
-      makeMenuItem('📋 Copy Selected Captions', 'Clipboard', () => {
+      makeMenuItem('csv', '📊 Download CSV', 'Excel / Sheets', () => runExport('csv')),
+      makeMenuItem('json', '🧾 Download JSON', 'Structured data', () => runExport('json')),
+      makeMenuItem('txt', '📝 Download Captions', '.txt file', () => runExport('txt')),
+      makeMenuItem('copy', '📋 Copy Selected Captions', 'Clipboard', () => {
         const slice = getScopedPosts(getFilteredSortedPosts());
         copyCaptionsList(slice, exportBtn, '⬇ Export ▾');
         closeExportMenu();
@@ -1703,13 +2035,24 @@
     );
     exportMenu.appendChild(menuActions);
 
+    const helpBox = el('div', 'ig-tp-menu-help');
+    exportHelpTitle = el('div', 'ig-tp-menu-help-title', '');
+    exportHelpBody = el('div', '', '');
+    helpBox.append(exportHelpTitle, exportHelpBody);
+    exportMenu.appendChild(helpBox);
+
     exportBtn.onclick = (e) => {
       e.stopPropagation();
-      exportMenu.classList.toggle('ig-tp-open');
+      const willOpen = !exportMenu.classList.contains('ig-tp-open');
+      exportMenu.classList.toggle('ig-tp-open', willOpen);
+      if (willOpen) {
+        hoveredExportKind = null;
+        updateExportMenuUI();
+      }
     };
 
     exportWrap.append(exportBtn, exportMenu);
-    toolbar.append(sortSelect, typeSelect, searchWrap, copyAllBtn, exportWrap);
+    toolbar.append(sortSelect, typeGroup, searchWrap, copyAllBtn, exportWrap);
 
     // --- Progress + Status ---
     progressTrack = el('div', 'ig-tp-progress-track');
