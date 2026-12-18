@@ -260,6 +260,12 @@
     return str;
   }
 
+  // Spreadsheets treat a leading = + - @ (or tab / CR) as a formula, so defuse it with a quote.
+  function neutralizeFormula(value) {
+    const str = String(value ?? '');
+    return /^[=+\-@\t\r]/.test(str) ? "'" + str : str;
+  }
+
   function safeFilenamePart(str) {
     return String(str || 'profile').replace(/[^a-zA-Z0-9._-]/g, '_');
   }
@@ -1030,6 +1036,8 @@
 
   // ---------- Application State ----------
   const ALL_MEDIA_TYPES = ['Photo', 'Video', 'Carousel'];
+  const RENDER_STEP = 200;
+  const SEARCH_DEBOUNCE_MS = 150;
 
   let currentProfile = null;
   let scannedUsername = null;
@@ -1043,6 +1051,8 @@
   let selectedSort = 'likes';
   let selectedTypes = new Set(); // Empty set = all media types combined
   let searchQuery = '';
+  let searchTimer = null;
+  let renderLimit = RENDER_STEP; // Max cards drawn at once; "Show more" raises it
   let exportScope = '25'; // '5' | '10' | '25' | '50' | 'all' | 'custom'
   let customExportCount = 15;
   let hoveredExportKind = null;
@@ -1177,6 +1187,7 @@
       }
     }
     syncTypePillsUI();
+    renderLimit = RENDER_STEP;
     renderPosts();
   }
 
@@ -1303,7 +1314,7 @@
           p.comments,
           p.views,
           engagementScore(p),
-          p.caption,
+          neutralizeFormula(p.caption),
         ]);
       });
       const csv = '\uFEFF' + rows.map((r) => r.map(csvCell).join(',')).join('\r\n');
@@ -1563,6 +1574,7 @@
         selectedTypes.clear();
         if (searchInput) searchInput.value = '';
         syncTypePillsUI();
+        renderLimit = RENDER_STEP;
         renderPosts();
       };
       empty.appendChild(resetBtn);
@@ -1573,7 +1585,7 @@
     const grid = el('div', 'ig-tp-grid');
     const frag = document.createDocumentFragment();
 
-    list.forEach((p, idx) => {
+    list.slice(0, renderLimit).forEach((p, idx) => {
       const card = el('article', 'ig-tp-card');
 
       const thumbLink = el('a', 'ig-tp-thumb-link');
@@ -1651,13 +1663,26 @@
 
     grid.appendChild(frag);
     bodyArea.replaceChildren(grid);
+
+    if (list.length > renderLimit) {
+      const more = el('button', 'ig-tp-btn ig-tp-show-more', `Show ${formatNumber(Math.min(RENDER_STEP, list.length - renderLimit))} more (${formatNumber(renderLimit)} of ${formatNumber(list.length)} shown)`);
+      more.type = 'button';
+      more.onclick = () => {
+        const top = bodyArea.scrollTop;
+        renderLimit += RENDER_STEP;
+        renderPosts();
+        bodyArea.scrollTop = top;
+      };
+      bodyArea.appendChild(more);
+    }
   }
 
   // ---------- Scanning Loop ----------
   async function startScan(username) {
     const runId = ++scanRunId;
     scannedUsername = username;
-    posts = [];
+    const scanned = []; // Replaces `posts` only once the first page arrives
+    renderLimit = RENDER_STEP;
     scanning = true;
     stopRequested = false;
 
@@ -1678,7 +1703,7 @@
       const seen = new Set();
       let cursor = null;
 
-      while (!stopRequested && runId === scanRunId && posts.length < total) {
+      while (!stopRequested && runId === scanRunId && scanned.length < total) {
         const page = await graphqlPosts(username, cursor);
         if (runId !== scanRunId) return;
 
@@ -1686,16 +1711,17 @@
         for (const it of page.items) {
           if (it.code && !seen.has(it.code)) {
             seen.add(it.code);
-            posts.push(toPost(it));
+            scanned.push(toPost(it));
             added++;
           }
         }
 
-        updateProgress(posts.length, total);
+        posts = scanned;
+        updateProgress(scanned.length, total);
         setStatus(
           total === Infinity
-            ? `Scanning all posts… ${formatNumber(posts.length)} loaded (click Stop anytime)`
-            : `Scanning… ${formatNumber(Math.min(posts.length, total))} / ${totalLabel} posts loaded`,
+            ? `Scanning all posts… ${formatNumber(scanned.length)} loaded (click Stop anytime)`
+            : `Scanning… ${formatNumber(Math.min(scanned.length, total))} / ${totalLabel} posts loaded`,
           false
         );
 
@@ -1706,7 +1732,7 @@
         }
         cursor = page.cursor;
 
-        if (!stopRequested && posts.length < total) {
+        if (!stopRequested && scanned.length < total) {
           await sleep(DELAY_MS);
         }
       }
@@ -1746,6 +1772,7 @@
 
   // ---------- Panel Lifecycle ----------
   function closePanel() {
+    clearTimeout(searchTimer);
     stopRequested = true;
     scanning = false;
     scanRunId++;
@@ -1891,6 +1918,7 @@
     sortSelect.value = selectedSort;
     sortSelect.onchange = () => {
       selectedSort = sortSelect.value;
+      renderLimit = RENDER_STEP;
       renderPosts();
     };
 
@@ -1921,7 +1949,12 @@
     searchInput.value = searchQuery;
     searchInput.oninput = () => {
       searchQuery = searchInput.value;
-      renderPosts();
+      updateControlsState();
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(() => {
+        renderLimit = RENDER_STEP;
+        renderPosts();
+      }, SEARCH_DEBOUNCE_MS);
     };
     searchClearBtn = el('button', 'ig-tp-search-clear', '✕');
     searchClearBtn.type = 'button';
@@ -1930,6 +1963,8 @@
       searchQuery = '';
       searchInput.value = '';
       searchInput.focus();
+      clearTimeout(searchTimer);
+      renderLimit = RENDER_STEP;
       renderPosts();
     };
     searchWrap.append(searchInput, searchClearBtn);
