@@ -128,6 +128,15 @@
   "ig_btn_rescan": {
     "message": "Reanalisar"
   },
+  "ig_btn_load_more": {
+    "message": "Carregar +$1"
+  },
+  "ig_btn_load_more_all": {
+    "message": "Carregar o resto"
+  },
+  "ig_btn_fresh_title": {
+    "message": "Recomeçar do zero"
+  },
   "ig_btn_start": {
     "message": "Iniciar análise"
   },
@@ -150,10 +159,10 @@
     "message": "☕ 100% grátis e privado — feito por um criador independente"
   },
   "ig_kofi_text": {
-    "message": "Economizou tempo ou quer um recurso novo ou um ajuste? Dê um oi ou apoie o desenvolvimento no Ko-fi."
+    "message": "Economizou tempo ou quer um recurso novo, ajuste ou app novo? Dê um oi ou apoie o desenvolvimento no Ko-fi."
   },
   "ig_kofi_link": {
-    "message": "☕ Apoiar ou pedir no Ko-fi ↗"
+    "message": "☕ Apoie ou peça recurso novo, ajuste ou app novo ↗"
   },
   "ig_kofi_dismiss": {
     "message": "Dispensar o cartão de apoio"
@@ -162,7 +171,7 @@
     "message": "100% local no seu navegador · Nenhum dado coletado"
   },
   "ig_footer_support": {
-    "message": "☕ Apoiar ou pedir recursos no Ko-fi ↗"
+    "message": "☕ Apoie ou peça recurso novo, ajuste ou app novo no Ko-fi ↗"
   },
   "ig_start_title": {
     "message": "Analisar os posts mais populares de @$1"
@@ -229,6 +238,15 @@
   },
   "ig_status_starting": {
     "message": "Iniciando a análise de @$1 ($2)…"
+  },
+  "ig_status_resuming": {
+    "message": "Retomando de $1 até $2 posts de @$3…"
+  },
+  "ig_status_reused": {
+    "message": "Mostrando os $1 posts já carregados (sem reescanear)."
+  },
+  "ig_status_all_already": {
+    "message": "Todos os $1 posts disponíveis neste perfil já estão carregados."
   },
   "ig_loading_title": {
     "message": "Analisando @$1…"

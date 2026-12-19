@@ -128,6 +128,15 @@
   "ig_btn_rescan": {
     "message": "Rescan"
   },
+  "ig_btn_load_more": {
+    "message": "Load +$1 more"
+  },
+  "ig_btn_load_more_all": {
+    "message": "Load remaining"
+  },
+  "ig_btn_fresh_title": {
+    "message": "Restart scan from 0"
+  },
   "ig_btn_start": {
     "message": "Start Scan"
   },
@@ -150,10 +159,10 @@
     "message": "☕ 100% free & private — built by an indie maker"
   },
   "ig_kofi_text": {
-    "message": "Saved you time, or want a feature / custom tweak? Say hi or support development on Ko-fi."
+    "message": "Saved you time, or want a new feature, tweak, or new app? Say hi or support development on Ko-fi."
   },
   "ig_kofi_link": {
-    "message": "☕ Support or Request on Ko-fi ↗"
+    "message": "☕ Support or request a new feature, tweak, or new app ↗"
   },
   "ig_kofi_dismiss": {
     "message": "Dismiss support card"
@@ -162,7 +171,7 @@
     "message": "100% local in your browser · Zero data collected"
   },
   "ig_footer_support": {
-    "message": "☕ Support or request features on Ko-fi ↗"
+    "message": "☕ Support or request a new feature, tweak, or new app on Ko-fi ↗"
   },
   "ig_start_title": {
     "message": "Analyze @$1's top posts"
@@ -229,6 +238,15 @@
   },
   "ig_status_starting": {
     "message": "Starting scan for @$1 ($2)…"
+  },
+  "ig_status_resuming": {
+    "message": "Resuming from $1 to $2 posts for @$3…"
+  },
+  "ig_status_reused": {
+    "message": "Showing the top $1 already-loaded posts (no re-scan needed)."
+  },
+  "ig_status_all_already": {
+    "message": "All $1 available posts on this profile are already loaded."
   },
   "ig_loading_title": {
     "message": "Scanning @$1…"
