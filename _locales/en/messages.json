@@ -1,6 +1,6 @@
 {
   "ig_ext_description": {
-    "message": "Sort any Instagram profile by likes, comments or views. Search captions, copy text, export to CSV/JSON. 100% local and free."
+    "message": "Sort Instagram profiles by likes, comments or views. Filter by type and date, search captions, export CSV/JSON/TXT. 100% local."
   },
   "ig_err_rate_limit": {
     "message": "Instagram rate-limited requests. Please wait a few minutes and try again."
@@ -27,10 +27,10 @@
     "message": "Analyze top posts for @$1"
   },
   "ig_launcher_hide_title": {
-    "message": "Hide button (minimizes to right edge)"
+    "message": "Shrink the button"
   },
   "ig_launcher_hide_aria": {
-    "message": "Hide Top Posts button"
+    "message": "Shrink the Top Posts button"
   },
   "ig_type_photo": {
     "message": "Photo"
@@ -52,48 +52,6 @@
   },
   "ig_pill_carousels": {
     "message": "Carousels"
-  },
-  "ig_scope_all_one": {
-    "message": "all $1 matching post"
-  },
-  "ig_scope_all_many": {
-    "message": "all $1 matching posts"
-  },
-  "ig_scope_top_one": {
-    "message": "the Top $1 matching post"
-  },
-  "ig_scope_top_many": {
-    "message": "the Top $1 matching posts"
-  },
-  "ig_help_csv_title": {
-    "message": "Spreadsheet (.csv) — $1"
-  },
-  "ig_help_csv_body": {
-    "message": "Opens directly in Excel or Google Sheets. Includes $1 using your current sort, type filters & search. Columns: Rank, Direct Instagram Link, Type, Date, Likes, Comments, Views, Engagement Score, and full Caption."
-  },
-  "ig_help_json_title": {
-    "message": "Structured data (.json) — $1"
-  },
-  "ig_help_json_body": {
-    "message": "Best for backups, scripts, or importing into other tools. Includes scan details (username, sort order, active filters, search term) plus $1 with every metric, direct Instagram link, and full caption."
-  },
-  "ig_help_txt_title": {
-    "message": "Plain text captions (.txt) — $1"
-  },
-  "ig_help_txt_body": {
-    "message": "Downloads text only (no images) for $1. Each post includes rank, likes/comments/views, date, direct Instagram link, and full caption — separated by a dashed line (----)."
-  },
-  "ig_help_copy_title": {
-    "message": "Copy to clipboard (no file) — $1"
-  },
-  "ig_help_copy_body": {
-    "message": "Copies $1 straight to your clipboard so you can paste into Docs, Notion, or AI tools. Includes rank, metrics, direct Instagram link, and full caption — separated by a dashed line (----)."
-  },
-  "ig_help_default_title": {
-    "message": "Ready to export $1"
-  },
-  "ig_help_default_body": {
-    "message": "Hover over any option above to see what kind of file it is, which columns or links are included, and how posts are separated."
   },
   "ig_export_badge_all": {
     "message": "All $1 matching"
@@ -143,12 +101,6 @@
   "ig_btn_stop": {
     "message": "Stop"
   },
-  "ig_copyall_title": {
-    "message": "Copy all $1 currently shown posts (rank, stats, direct Instagram link & full caption, separated by dashed lines). Use Export to copy only a custom Top N."
-  },
-  "ig_copyall_title_none": {
-    "message": "Copy captions of currently shown posts"
-  },
   "ig_count_posts": {
     "message": "$1 posts"
   },
@@ -177,7 +129,7 @@
     "message": "Analyze @$1's top posts"
   },
   "ig_start_desc": {
-    "message": "Pick how many recent posts to scan, then sort by likes, comments, or views, search captions, copy text, or export to CSV / JSON."
+    "message": "Choose how many recent posts to analyze, or pick a period above to get every post from that year."
   },
   "ig_n_posts": {
     "message": "$1 posts"
@@ -335,17 +287,14 @@
   "ig_search_clear": {
     "message": "Clear search"
   },
-  "ig_copy_captions": {
-    "message": "📋 Copy Captions"
-  },
   "ig_export_btn": {
     "message": "⬇ Export ▾"
   },
   "ig_export_title": {
-    "message": "Choose how many top posts to download or copy (CSV, JSON, or captions)"
+    "message": "Choose how many posts and the kind of file"
   },
   "ig_export_include": {
-    "message": "Include in export"
+    "message": "How many posts"
   },
   "ig_scope_top_btn": {
     "message": "Top $1"
@@ -363,27 +312,102 @@
     "message": "posts"
   },
   "ig_menu_csv": {
-    "message": "📊 Download CSV"
+    "message": "📊 Spreadsheet (CSV)"
   },
   "ig_menu_csv_hint": {
-    "message": "Excel / Sheets"
+    "message": "Excel and Google Sheets: numbers, caption and image links"
   },
   "ig_menu_json": {
-    "message": "🧾 Download JSON"
+    "message": "🧾 JSON"
   },
   "ig_menu_json_hint": {
-    "message": "Structured data"
+    "message": "For programs and backup: everything, with image links"
   },
   "ig_menu_txt": {
-    "message": "📝 Download Captions"
+    "message": "📄 Captions only (TXT)"
   },
   "ig_menu_txt_hint": {
-    "message": ".txt file"
+    "message": "Plain text file, no images"
   },
   "ig_menu_copy": {
-    "message": "📋 Copy Selected Captions"
+    "message": "📋 Copy captions"
   },
   "ig_menu_copy_hint": {
-    "message": "Clipboard"
+    "message": "Same text as the TXT, no download: just paste"
+  },
+  "ig_status_backoff": {
+    "message": "Instagram asked us to slow down. Retrying in $1 s (attempt $2 of $3)… press Stop to cancel."
+  },
+  "ig_date_range": {
+    "message": "Date range"
+  },
+  "ig_date_from": {
+    "message": "From"
+  },
+  "ig_date_to": {
+    "message": "To"
+  },
+  "ig_confirm_close_scan": {
+    "message": "A scan is still running. Close the panel and stop it?"
+  },
+  "ig_toolbar_no_profile": {
+    "message": "Open any Instagram profile page (instagram.com/username) first."
+  },
+  "ig_show_button": {
+    "message": "Show button on the page"
+  },
+  "ig_show_button_title": {
+    "message": "When off, the extension opens only from its icon in the browser toolbar."
+  },
+  "ig_opt_period": {
+    "message": "The whole period"
+  },
+  "ig_btn_period_rest": {
+    "message": "Get the rest of the period"
+  },
+  "ig_period_any": {
+    "message": "Any date"
+  },
+  "ig_period_days": {
+    "message": "Last $1 days"
+  },
+  "ig_period_custom": {
+    "message": "Choose dates…"
+  },
+  "ig_period_wait_title": {
+    "message": "Going back in time to that period…"
+  },
+  "ig_period_wait_text": {
+    "message": "Instagram delivers from newest to oldest, 12 posts at a time. Posts from the period show up here as they arrive."
+  },
+  "ig_status_scanning_period": {
+    "message": "Getting the whole period… $1 posts found, now at $2"
+  },
+  "ig_status_done_period": {
+    "message": "Done: $1 posts in the period$2"
+  },
+  "ig_menu_md": {
+    "message": "📝 Markdown"
+  },
+  "ig_menu_md_hint": {
+    "message": "Notion, Obsidian or AI: numbers, caption and images in the text"
+  },
+  "ig_menu_zip": {
+    "message": "🖼️ Images (ZIP)"
+  },
+  "ig_menu_zip_hint": {
+    "message": "The photo files and the video covers"
+  },
+  "ig_md_links_note": {
+    "message": "Image links belong to Instagram and stop working after a few days. To keep the photos, download the ZIP too."
+  },
+  "ig_zip_done": {
+    "message": "Done! $1 images in the ZIP, in your downloads folder."
+  },
+  "ig_zip_partial": {
+    "message": "$1 of $2 images downloaded. The others failed; try again."
+  },
+  "ig_kit_note": {
+    "message": "Want all 5 extensions in one? Meet the SaudaLabs kit ↗"
   }
 }
